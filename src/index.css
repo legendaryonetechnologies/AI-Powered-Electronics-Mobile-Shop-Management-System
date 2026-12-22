@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 97%;         /* #F5F7FC */
+    --foreground: 221 39% 15%;         /* #182237 */
+    --card: 0 0% 100%;                 /* #FFFFFF */
+    --card-foreground: 221 39% 15%;    /* #182237 */
+    --surface-secondary: 218 45% 95%;  /* #EEF2F8 */
+    --primary: 243 75% 59%;            /* #4F46E5 */
+    --primary-foreground: 0 0% 100%;
+    --intelligence: 192 91% 36%;       /* #0891B2 */
+    --intelligence-soft: 192 85% 94%;
+    --secondary: 218 45% 95%;          /* #EEF2F8 */
+    --secondary-foreground: 221 39% 15%;
+    --muted: 218 35% 93%;
+    --muted-foreground: 217 15% 48%;   /* #68778E */
+    --accent: 218 45% 93%;
+    --accent-foreground: 221 39% 15%;
+    --destructive: 354 70% 54%;        /* #DC3545 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 218 30% 91%;             /* #E0E6EF */
+    --input: 218 30% 88%;
+    --ring: 243 75% 59%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 222 44% 9%;          /* #0D1321 */
+    --foreground: 224 55% 97%;         /* #F2F5FC */
+    --card: 218 39% 14%;               /* #151F30 */
+    --card-foreground: 224 55% 97%;
+    --surface-secondary: 217 36% 18%;  /* #1E2B40 */
+    --primary: 229 94% 81%;            /* #A5B4FC */
+    --primary-foreground: 222 44% 9%;
+    --intelligence: 187 92% 69%;       /* #67E8F9 */
+    --intelligence-soft: 192 60% 16%;
+    --secondary: 217 36% 18%;          /* #1E2B40 */
+    --secondary-foreground: 224 55% 97%;
+    --muted: 217 33% 18%;
+    --muted-foreground: 219 23% 75%;   /* #B0BBD0 */
+    --accent: 217 36% 22%;
+    --accent-foreground: 224 55% 97%;
+    --destructive: 354 70% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 30% 27%;             /* #30405A */
+    --input: 217 30% 27%;
+    --ring: 229 94% 81%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3, h4, .font-kpi {
+    @apply font-heading;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Neural Commerce subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/40;
+}
+
+/* Intelligence gradient accent panel */
+.intelligence-panel {
+  background: linear-gradient(135deg, rgba(8, 145, 178, 0.08) 0%, rgba(79, 70, 229, 0.06) 100%);
+}
+
+.dark .intelligence-panel {
+  background: linear-gradient(135deg, rgba(103, 232, 249, 0.09) 0%, rgba(165, 180, 252, 0.07) 100%);
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-container {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
